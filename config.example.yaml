@@ -1,0 +1,7 @@
+# Example configuration for rabby-seed-phrase
+wordlist: /path/to/wordlist.txt
+command: validate
+phrase:
+  - word
+  - word
+  - word
