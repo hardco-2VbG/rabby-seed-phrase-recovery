@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rabby-seed-phrase-recovery"
+version = "1.0.0"
+description = "Offline BIP39 seed phrase checksum repair, missing-word search and wordlist validation"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+
+[project.scripts]
+rabby-seed-phrase = "rabbyseed.engine:main"
+
+[tool.setuptools]
+package-dir = { "" = "lib" }
+packages = ["rabbyseed"]
