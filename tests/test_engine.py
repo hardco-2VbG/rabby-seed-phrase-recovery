@@ -10,3 +10,9 @@ if LIB not in sys.path:
     sys.path.insert(0, LIB)
 
 from rabbyseed.engine import (
+    BIP39Checksum,
+    MissingWordSearch,
+    Wordlist,
+    WordlistError,
+)
+
