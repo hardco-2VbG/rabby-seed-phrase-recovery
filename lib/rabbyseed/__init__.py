@@ -3,3 +3,8 @@
 from .engine import (
     BIP39Checksum,
     MissingWordSearch,
+    Wordlist,
+    WordlistError,
+    main,
+)
+
