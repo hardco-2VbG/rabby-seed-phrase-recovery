@@ -9,3 +9,8 @@ LIB = os.path.join(ROOT, "lib")
 if LIB not in sys.path:
     sys.path.insert(0, LIB)
 
+from rabbyseed.engine import main
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
