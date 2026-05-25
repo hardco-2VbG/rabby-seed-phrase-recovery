@@ -16,3 +16,9 @@ from rabbyseed.engine import (
     WordlistError,
 )
 
+
+def build_sample_wordlist() -> Wordlist:
+    """Build a compact deterministic 2048-word list for testing."""
+    words = ["word%04d" % index for index in range(2048)]
+    return Wordlist(words)
+
