@@ -4,3 +4,9 @@ All operations are deterministic and offline: the caller supplies the wordlist
 file and the mnemonic phrase, and results are returned as plain data.
 """
 
+from __future__ import annotations
+
+import argparse
+import hashlib
+import sys
+from typing import Iterable, List, Optional, Sequence, Tuple
