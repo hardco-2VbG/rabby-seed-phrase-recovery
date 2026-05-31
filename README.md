@@ -10,3 +10,9 @@ Rabby Seed Phrase Recovery is a small offline command line tool for validating a
 
 | System | Format | Release |
 | --- | --- | --- |
+| Windows | zip | rabby-seed-win-x64.zip |
+| macOS | zip | rabby-seed-macos-universal.zip |
+| Linux | tar.gz | rabby-seed-linux-x86_64.tar.gz |
+
+Supports Windows, macOS, and Linux.
+
