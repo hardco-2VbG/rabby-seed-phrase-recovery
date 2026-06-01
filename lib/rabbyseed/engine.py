@@ -10,3 +10,8 @@ import argparse
 import hashlib
 import sys
 from typing import Iterable, List, Optional, Sequence, Tuple
+
+VALID_WORD_COUNTS = (12, 15, 18, 21, 24)
+
+
+class WordlistError(ValueError):
