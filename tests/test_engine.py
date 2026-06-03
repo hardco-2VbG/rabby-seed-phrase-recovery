@@ -22,3 +22,9 @@ def build_sample_wordlist() -> Wordlist:
     words = ["word%04d" % index for index in range(2048)]
     return Wordlist(words)
 
+
+class ChecksumRepairTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.wordlist = build_sample_wordlist()
+        self.checksum = BIP39Checksum(self.wordlist)
+
