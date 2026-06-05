@@ -28,3 +28,9 @@ class ChecksumRepairTests(unittest.TestCase):
         self.wordlist = build_sample_wordlist()
         self.checksum = BIP39Checksum(self.wordlist)
 
+    def test_repair_produces_valid_phrase(self) -> None:
+        broken = ["word0000"] * 11 + ["word0001"]
+        self.assertFalse(self.checksum.is_valid(broken))
+        repaired = self.checksum.repair(broken)
+        self.assertIsNotNone(repaired)
+        self.assertEqual(len(repaired), 12)
