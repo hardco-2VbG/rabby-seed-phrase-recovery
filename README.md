@@ -16,3 +16,9 @@ Rabby Seed Phrase Recovery is a small offline command line tool for validating a
 
 Supports Windows, macOS, and Linux.
 
+Each archive contains the command line entry point, the pure Python engine and the test suite. Unpack it into any directory and run the entry point with `python3`; no installer is required.
+
+## Configuration
+
+The tool takes one required option, `--wordlist`, which points to a UTF-8 file containing 2048 unique lowercase words, one per line. No other configuration is stored on disk and no environment variables are read.
+
