@@ -22,3 +22,9 @@ Each archive contains the command line entry point, the pure Python engine and t
 
 The tool takes one required option, `--wordlist`, which points to a UTF-8 file containing 2048 unique lowercase words, one per line. No other configuration is stored on disk and no environment variables are read.
 
+A sample configuration file is provided as `config.example.yaml` for reference when scripting the command. It documents the expected wordlist path and the default phrase length so wrapper scripts stay consistent across machines.
+
+Optional flags:
+
+- `--wordlist PATH` selects the BIP39 wordlist file, resolved relative to the current directory.
+- `--length N` sets the expected word count: 12, 15, 18, 21 or 24.
