@@ -15,3 +15,9 @@ VALID_WORD_COUNTS = (12, 15, 18, 21, 24)
 
 
 class WordlistError(ValueError):
+    """Raised when a wordlist file is missing, malformed or duplicated."""
+
+
+class Wordlist:
+    """A BIP39-style wordlist loaded from an external file.
+
