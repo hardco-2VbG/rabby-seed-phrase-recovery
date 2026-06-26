@@ -8,3 +8,7 @@ from .engine import (
     main,
 )
 
+__all__ = [
+    "BIP39Checksum",
+    "MissingWordSearch",
+    "Wordlist",
