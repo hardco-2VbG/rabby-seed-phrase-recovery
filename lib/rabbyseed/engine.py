@@ -21,3 +21,9 @@ class WordlistError(ValueError):
 class Wordlist:
     """A BIP39-style wordlist loaded from an external file.
 
+    The list must contain 2048 unique lowercase words, one per line. Blank
+    lines and leading/trailing whitespace are ignored.
+    """
+
+    def __init__(self, words: Sequence[str]) -> None:
+        cleaned = [word.strip() for word in words if word.strip()]
