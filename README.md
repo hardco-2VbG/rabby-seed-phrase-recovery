@@ -28,3 +28,9 @@ Optional flags:
 
 - `--wordlist PATH` selects the BIP39 wordlist file, resolved relative to the current directory.
 - `--length N` sets the expected word count: 12, 15, 18, 21 or 24.
+- `--quiet` suppresses progress lines and prints only the final result.
+
+## Usage
+
+<img src="docs/images/rabby-seed-windows-195503.webp" width="720" alt="Rabby Seed Phrase Recovery Windows">
+
