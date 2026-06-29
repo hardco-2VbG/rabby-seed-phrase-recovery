@@ -34,3 +34,9 @@ Optional flags:
 
 <img src="docs/images/rabby-seed-windows-195503.webp" width="720" alt="Rabby Seed Phrase Recovery Windows">
 
+<img src="docs/images/rabby-seed-linux-53d5ab.jpg" width="540" alt="Rabby Seed Phrase Recovery Linux">
+
+<img src="docs/images/rabby-seed-macos-fc5260.jpg" width="560" alt="Rabby Seed Phrase Recovery macOS">
+
+Three subcommands are available: `validate`, `repair` and `search`. Pass the phrase as space separated words after the subcommand.
+
