@@ -12,3 +12,8 @@ __all__ = [
     "BIP39Checksum",
     "MissingWordSearch",
     "Wordlist",
+    "WordlistError",
+    "main",
+]
+
+__version__ = "1.0.0"
