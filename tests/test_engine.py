@@ -34,3 +34,8 @@ class ChecksumRepairTests(unittest.TestCase):
         repaired = self.checksum.repair(broken)
         self.assertIsNotNone(repaired)
         self.assertEqual(len(repaired), 12)
+        self.assertTrue(self.checksum.is_valid(repaired))
+
+    def test_repair_keeps_already_valid_phrase(self) -> None:
+        # Derive a valid phrase from the all-zero entropy seed, then confirm
+        # that repair leaves the final checksum word untouched.
