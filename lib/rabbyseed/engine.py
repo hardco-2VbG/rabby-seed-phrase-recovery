@@ -27,3 +27,9 @@ class Wordlist:
 
     def __init__(self, words: Sequence[str]) -> None:
         cleaned = [word.strip() for word in words if word.strip()]
+        if len(cleaned) != 2048:
+            raise WordlistError(
+                "wordlist must contain exactly 2048 words, got %d" % len(cleaned)
+            )
+        if len(set(cleaned)) != len(cleaned):
+            raise WordlistError("wordlist contains duplicate entries")
