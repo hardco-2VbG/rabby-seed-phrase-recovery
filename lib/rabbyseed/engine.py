@@ -33,3 +33,9 @@ class Wordlist:
             )
         if len(set(cleaned)) != len(cleaned):
             raise WordlistError("wordlist contains duplicate entries")
+        if any(word != word.lower() for word in cleaned):
+            raise WordlistError("wordlist entries must be lowercase")
+        self._words: Tuple[str, ...] = tuple(cleaned)
+        self._index = {word: position for position, word in enumerate(self._words)}
+
+    @classmethod
