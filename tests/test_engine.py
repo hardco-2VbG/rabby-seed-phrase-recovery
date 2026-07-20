@@ -45,3 +45,9 @@ class ChecksumRepairTests(unittest.TestCase):
         self.assertTrue(self.checksum.is_valid(valid))
         repaired = self.checksum.repair(valid)
         self.assertEqual(repaired, valid)
+
+
+class MissingWordSearchTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.wordlist = build_sample_wordlist()
+        self.search = MissingWordSearch(self.wordlist)
