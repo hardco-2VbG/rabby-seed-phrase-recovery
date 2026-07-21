@@ -51,3 +51,9 @@ class MissingWordSearchTests(unittest.TestCase):
     def setUp(self) -> None:
         self.wordlist = build_sample_wordlist()
         self.search = MissingWordSearch(self.wordlist)
+
+    def test_search_finds_missing_word(self) -> None:
+        phrase = ["word0000"] * 11 + ["word0001"]
+        repaired = BIP39Checksum(self.wordlist).repair(phrase)
+        self.assertIsNotNone(repaired)
+        masked = list(repaired)
