@@ -57,3 +57,9 @@ class MissingWordSearchTests(unittest.TestCase):
         repaired = BIP39Checksum(self.wordlist).repair(phrase)
         self.assertIsNotNone(repaired)
         masked = list(repaired)
+        masked[-1] = "?"
+        matches = self.search.candidates(masked)
+        self.assertIn(repaired, matches)
+        self.assertTrue(all(len(match) == 12 for match in matches))
+
+    def test_wordlist_rejects_wrong_size(self) -> None:
