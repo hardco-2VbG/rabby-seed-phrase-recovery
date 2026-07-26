@@ -63,3 +63,9 @@ class MissingWordSearchTests(unittest.TestCase):
         self.assertTrue(all(len(match) == 12 for match in matches))
 
     def test_wordlist_rejects_wrong_size(self) -> None:
+        with self.assertRaises(WordlistError):
+            Wordlist(["alpha", "beta"])
+
+
+if __name__ == "__main__":
+    unittest.main()
