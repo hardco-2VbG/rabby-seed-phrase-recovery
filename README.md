@@ -40,3 +40,8 @@ Optional flags:
 
 Three subcommands are available: `validate`, `repair` and `search`. Pass the phrase as space separated words after the subcommand.
 
+- `rabby-seed-phrase --wordlist words.txt validate word word word` reports whether the checksum is valid.
+- `rabby-seed-phrase --wordlist words.txt repair word word word` rewrites the final word so the checksum matches.
+- `rabby-seed-phrase --wordlist words.txt search word word ?` fills a single missing word marked with `?`.
+
+Quotes are only needed when a word is ambiguous or when the phrase is built by a shell variable. The command reads the phrase from the argument list, never from standard input, so it composes safely inside scripts.
