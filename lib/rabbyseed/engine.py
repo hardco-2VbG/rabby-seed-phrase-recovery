@@ -39,3 +39,8 @@ class Wordlist:
         self._index = {word: position for position, word in enumerate(self._words)}
 
     @classmethod
+    def from_file(cls, path: str) -> "Wordlist":
+        """Load a wordlist from a UTF-8 text file."""
+        try:
+            with open(path, "r", encoding="utf-8") as handle:
+                raw = handle.read().splitlines()
