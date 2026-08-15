@@ -45,3 +45,9 @@ Three subcommands are available: `validate`, `repair` and `search`. Pass the phr
 - `rabby-seed-phrase --wordlist words.txt search word word ?` fills a single missing word marked with `?`.
 
 Quotes are only needed when a word is ambiguous or when the phrase is built by a shell variable. The command reads the phrase from the argument list, never from standard input, so it composes safely inside scripts.
+
+## Output
+
+![Rabby Seed Phrase Recovery console log](docs/images/rabby-seed-view1-d42098.png)
+
+The command prints one line per result. `validate` prints `valid` or `invalid`, `repair` prints the corrected phrase, and `search` prints every candidate phrase that satisfies the checksum. Errors such as unknown words or an unreadable wordlist go to standard error with a non-zero exit code.
