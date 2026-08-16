@@ -51,3 +51,9 @@ Quotes are only needed when a word is ambiguous or when the phrase is built by a
 ![Rabby Seed Phrase Recovery console log](docs/images/rabby-seed-view1-d42098.png)
 
 The command prints one line per result. `validate` prints `valid` or `invalid`, `repair` prints the corrected phrase, and `search` prints every candidate phrase that satisfies the checksum. Errors such as unknown words or an unreadable wordlist go to standard error with a non-zero exit code.
+
+Result lines are plain text with no colour codes, which makes them easy to diff or pipe into another tool. When `--quiet` is set, only the final line is emitted.
+
+<details>
+<summary>Secondary capture</summary>
+
