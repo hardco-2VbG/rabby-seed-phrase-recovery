@@ -63,3 +63,9 @@ A second capture shows the same run with a longer phrase and a single missing wo
 
 ## Local Build
 
+```
+rabby-seed-phrase-recovery/
+  pyproject.toml
+  config.example.yaml
+  lib/rabbyseed/engine.py
+  bin/rabby-seed-phrase.py
