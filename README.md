@@ -57,3 +57,9 @@ Result lines are plain text with no colour codes, which makes them easy to diff 
 <details>
 <summary>Secondary capture</summary>
 
+A second capture shows the same run with a longer phrase and a single missing word, confirming that candidate lines are printed in wordlist order.
+
+</details>
+
+## Local Build
+
