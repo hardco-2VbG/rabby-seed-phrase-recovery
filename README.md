@@ -69,3 +69,9 @@ rabby-seed-phrase-recovery/
   config.example.yaml
   lib/rabbyseed/engine.py
   bin/rabby-seed-phrase.py
+  tests/test_engine.py
+```
+
+Run the test suite with `python3 -m unittest discover -s tests -v` and check syntax with `python3 -m compileall -q .`. Both commands use only the Python standard library, so no virtual environment is needed.
+
+To build a local archive for your own platform, copy the four directories above into a folder, zip or tar it, and keep the `bin` entry point executable. The engine module is importable on its own if you want to embed the checksum logic in another script.
