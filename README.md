@@ -75,3 +75,9 @@ rabby-seed-phrase-recovery/
 Run the test suite with `python3 -m unittest discover -s tests -v` and check syntax with `python3 -m compileall -q .`. Both commands use only the Python standard library, so no virtual environment is needed.
 
 To build a local archive for your own platform, copy the four directories above into a folder, zip or tar it, and keep the `bin` entry point executable. The engine module is importable on its own if you want to embed the checksum logic in another script.
+
+## Limitations
+
+Only a single missing word is searched at a time, and the wordlist must be supplied by the user. The tool does not derive keys, addresses or balances, and it never contacts a network. Recovery is limited to phrases whose remaining words are already correct.
+
+Phrases with two or more unknown words are rejected with a clear error instead of being guessed. The tool also does not verify that a recovered phrase has ever been used on chain, so a checksum-valid phrase may still be unrelated to any real account.
