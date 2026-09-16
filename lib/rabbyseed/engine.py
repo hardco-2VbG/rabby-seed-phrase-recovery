@@ -44,3 +44,9 @@ class Wordlist:
         try:
             with open(path, "r", encoding="utf-8") as handle:
                 raw = handle.read().splitlines()
+        except OSError as exc:
+            raise WordlistError("cannot read wordlist: %s" % exc) from exc
+        return cls(raw)
+
+    def __len__(self) -> int:
+        return len(self._words)
