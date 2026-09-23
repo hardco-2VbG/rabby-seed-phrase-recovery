@@ -50,3 +50,9 @@ class Wordlist:
 
     def __len__(self) -> int:
         return len(self._words)
+
+    def __iter__(self) -> Iterable[str]:
+        return iter(self._words)
+
+    def words(self) -> Tuple[str, ...]:
+        return self._words
