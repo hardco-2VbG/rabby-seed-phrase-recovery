@@ -56,3 +56,9 @@ class Wordlist:
 
     def words(self) -> Tuple[str, ...]:
         return self._words
+
+    def index_of(self, word: str) -> int:
+        try:
+            return self._index[word]
+        except KeyError as exc:
+            raise WordlistError("word not in wordlist: %s" % word) from exc
