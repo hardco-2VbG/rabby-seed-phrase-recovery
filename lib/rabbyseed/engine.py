@@ -62,3 +62,9 @@ class Wordlist:
             return self._index[word]
         except KeyError as exc:
             raise WordlistError("word not in wordlist: %s" % word) from exc
+
+    def contains(self, word: str) -> bool:
+        return word in self._index
+
+    def validate_phrase(self, words: Sequence[str]) -> List[str]:
+        """Return every word in ``words`` that is absent from the wordlist."""
