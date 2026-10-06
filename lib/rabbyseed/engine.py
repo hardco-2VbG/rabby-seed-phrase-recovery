@@ -68,3 +68,8 @@ class Wordlist:
 
     def validate_phrase(self, words: Sequence[str]) -> List[str]:
         """Return every word in ``words`` that is absent from the wordlist."""
+        return [word for word in words if word not in self._index]
+
+
+class BIP39Checksum:
+    """Encode, decode and repair BIP39 mnemonic checksums."""
