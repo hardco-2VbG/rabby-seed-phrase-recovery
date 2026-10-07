@@ -73,3 +73,9 @@ class Wordlist:
 
 class BIP39Checksum:
     """Encode, decode and repair BIP39 mnemonic checksums."""
+
+    def __init__(self, wordlist: Wordlist) -> None:
+        self.wordlist = wordlist
+
+    @staticmethod
+    def checksum_length(word_count: int) -> int:
