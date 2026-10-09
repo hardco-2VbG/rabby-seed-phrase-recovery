@@ -79,3 +79,9 @@ class BIP39Checksum:
 
     @staticmethod
     def checksum_length(word_count: int) -> int:
+        if word_count not in VALID_WORD_COUNTS:
+            raise ValueError("unsupported word count: %d" % word_count)
+        return word_count // 3
+
+    def encode_indices(self, indices: Sequence[int]) -> str:
+        """Convert 11-bit word indices into a bit string."""
