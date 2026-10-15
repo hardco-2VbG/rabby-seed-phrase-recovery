@@ -85,3 +85,9 @@ class BIP39Checksum:
 
     def encode_indices(self, indices: Sequence[int]) -> str:
         """Convert 11-bit word indices into a bit string."""
+        if len(indices) not in VALID_WORD_COUNTS:
+            raise ValueError("unsupported word count: %d" % len(indices))
+        chunks = []
+        for index in indices:
+            if not 0 <= index < 2048:
+                raise ValueError("index out of range: %d" % index)
