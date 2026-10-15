@@ -91,3 +91,9 @@ class BIP39Checksum:
         for index in indices:
             if not 0 <= index < 2048:
                 raise ValueError("index out of range: %d" % index)
+            chunks.append(format(index, "011b"))
+        return "".join(chunks)
+
+    def entropy_bits(self, indices: Sequence[int]) -> str:
+        bits = self.encode_indices(indices)
+        checksum_size = self.checksum_length(len(indices))
