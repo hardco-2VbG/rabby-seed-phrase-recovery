@@ -97,3 +97,8 @@ class BIP39Checksum:
     def entropy_bits(self, indices: Sequence[int]) -> str:
         bits = self.encode_indices(indices)
         checksum_size = self.checksum_length(len(indices))
+        return bits[: len(bits) - checksum_size]
+
+    def expected_checksum(self, indices: Sequence[int]) -> str:
+        entropy = self.entropy_bits(indices)
+        byte_length = len(entropy) // 8
