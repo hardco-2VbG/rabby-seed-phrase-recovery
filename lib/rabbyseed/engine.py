@@ -102,3 +102,9 @@ class BIP39Checksum:
     def expected_checksum(self, indices: Sequence[int]) -> str:
         entropy = self.entropy_bits(indices)
         byte_length = len(entropy) // 8
+        entropy_bytes = int(entropy, 2).to_bytes(byte_length, "big")
+        digest = hashlib.sha256(entropy_bytes).digest()
+        first_bits = format(digest[0], "08b")
+        return first_bits[: self.checksum_length(len(indices))]
+
+    def is_valid(self, words: Sequence[str]) -> bool:
