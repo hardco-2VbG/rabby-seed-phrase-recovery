@@ -108,3 +108,9 @@ class BIP39Checksum:
         return first_bits[: self.checksum_length(len(indices))]
 
     def is_valid(self, words: Sequence[str]) -> bool:
+        if len(words) not in VALID_WORD_COUNTS:
+            return False
+        try:
+            indices = [self.wordlist.index_of(word) for word in words]
+        except WordlistError:
+            return False
