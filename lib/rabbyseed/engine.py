@@ -114,3 +114,9 @@ class BIP39Checksum:
             indices = [self.wordlist.index_of(word) for word in words]
         except WordlistError:
             return False
+        bits = self.encode_indices(indices)
+        checksum_size = self.checksum_length(len(indices))
+        return bits[-checksum_size:] == self.expected_checksum(indices)
+
+    def repair(self, words: Sequence[str]) -> Optional[List[str]]:
+        """Repair the final word so the phrase carries a valid checksum."""
