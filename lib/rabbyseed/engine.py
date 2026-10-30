@@ -120,3 +120,9 @@ class BIP39Checksum:
 
     def repair(self, words: Sequence[str]) -> Optional[List[str]]:
         """Repair the final word so the phrase carries a valid checksum."""
+        if len(words) not in VALID_WORD_COUNTS:
+            return None
+        try:
+            indices = [self.wordlist.index_of(word) for word in words]
+        except WordlistError:
+            return None
