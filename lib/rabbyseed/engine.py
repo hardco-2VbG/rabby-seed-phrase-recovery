@@ -126,3 +126,9 @@ class BIP39Checksum:
             indices = [self.wordlist.index_of(word) for word in words]
         except WordlistError:
             return None
+        bits = self.encode_indices(indices)
+        checksum_size = self.checksum_length(len(indices))
+        entropy = bits[: len(bits) - checksum_size]
+        checksum = self.expected_checksum(indices)
+        final_index = int(entropy[-11:] + checksum, 2)
+        repaired = list(words)
