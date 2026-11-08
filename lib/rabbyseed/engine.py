@@ -132,3 +132,8 @@ class BIP39Checksum:
         checksum = self.expected_checksum(indices)
         final_index = int(entropy[-11:] + checksum, 2)
         repaired = list(words)
+        repaired[-1] = self.wordlist.words()[final_index]
+        return repaired
+
+
+class MissingWordSearch:
