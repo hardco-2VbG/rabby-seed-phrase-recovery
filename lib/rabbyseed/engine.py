@@ -137,3 +137,9 @@ class BIP39Checksum:
 
 
 class MissingWordSearch:
+    """Search for a single missing word in a mnemonic phrase."""
+
+    def __init__(self, wordlist: Wordlist) -> None:
+        self.wordlist = wordlist
+        self.checksum = BIP39Checksum(wordlist)
+
