@@ -149,3 +149,9 @@ class MissingWordSearch:
         for position, word in enumerate(words):
             if word in ("?", "_"):
                 words[position] = "?"
+        return words
+
+    def candidates(self, words: Sequence[str]) -> List[List[str]]:
+        """Return every phrase that fills the single missing word validly."""
+        if len(words) not in VALID_WORD_COUNTS:
+            return []
