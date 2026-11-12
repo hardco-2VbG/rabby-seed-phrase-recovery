@@ -143,3 +143,9 @@ class MissingWordSearch:
         self.wordlist = wordlist
         self.checksum = BIP39Checksum(wordlist)
 
+    def parse(self, phrase: str) -> List[str]:
+        """Split a phrase, accepting ``?`` or ``_`` as a missing-word marker."""
+        words = phrase.split()
+        for position, word in enumerate(words):
+            if word in ("?", "_"):
+                words[position] = "?"
