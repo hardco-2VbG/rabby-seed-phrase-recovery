@@ -155,3 +155,9 @@ class MissingWordSearch:
         """Return every phrase that fills the single missing word validly."""
         if len(words) not in VALID_WORD_COUNTS:
             return []
+        markers = [position for position, word in enumerate(words) if word == "?"]
+        if len(markers) != 1:
+            return []
+        position = markers[0]
+        results: List[List[str]] = []
+        for candidate in self.wordlist.words():
