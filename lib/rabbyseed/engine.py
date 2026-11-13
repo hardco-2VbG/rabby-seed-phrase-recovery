@@ -161,3 +161,8 @@ class MissingWordSearch:
         position = markers[0]
         results: List[List[str]] = []
         for candidate in self.wordlist.words():
+            trial = list(words)
+            trial[position] = candidate
+            if self.checksum.is_valid(trial):
+                results.append(trial)
+        return results
