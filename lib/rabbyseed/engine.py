@@ -166,3 +166,9 @@ class MissingWordSearch:
             if self.checksum.is_valid(trial):
                 results.append(trial)
         return results
+
+    def search(self, phrase: str) -> List[List[str]]:
+        return self.candidates(self.parse(phrase))
+
+
+def _format_phrase(words: Sequence[str]) -> str:
