@@ -172,3 +172,9 @@ class MissingWordSearch:
 
 
 def _format_phrase(words: Sequence[str]) -> str:
+    return " ".join(words)
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="rabby-seed-phrase",
