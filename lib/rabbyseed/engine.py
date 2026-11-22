@@ -184,3 +184,9 @@ def _build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     validate = subparsers.add_parser("validate", help="check words and checksum")
+    validate.add_argument("phrase", nargs="+", help="space separated mnemonic words")
+
+    repair = subparsers.add_parser("repair", help="repair the final checksum word")
+    repair.add_argument("phrase", nargs="+", help="space separated mnemonic words")
+
+    search = subparsers.add_parser("search", help="fill one missing word marked with ?")
