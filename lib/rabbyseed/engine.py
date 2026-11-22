@@ -178,3 +178,9 @@ def _format_phrase(words: Sequence[str]) -> str:
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="rabby-seed-phrase",
+        description="Offline BIP39 checksum repair and missing-word search.",
+    )
+    parser.add_argument("--wordlist", required=True, help="path to a 2048-word list file")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    validate = subparsers.add_parser("validate", help="check words and checksum")
