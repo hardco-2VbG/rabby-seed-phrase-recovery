@@ -195,3 +195,9 @@ def _build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    parser = _build_parser()
+    args = parser.parse_args(argv)
+    try:
+        wordlist = Wordlist.from_file(args.wordlist)
+    except WordlistError as exc:
