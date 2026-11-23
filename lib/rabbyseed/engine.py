@@ -190,3 +190,8 @@ def _build_parser() -> argparse.ArgumentParser:
     repair.add_argument("phrase", nargs="+", help="space separated mnemonic words")
 
     search = subparsers.add_parser("search", help="fill one missing word marked with ?")
+    search.add_argument("phrase", nargs="+", help="space separated mnemonic words")
+
+    return parser
+
+
