@@ -201,3 +201,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     try:
         wordlist = Wordlist.from_file(args.wordlist)
     except WordlistError as exc:
+        print("error: %s" % exc, file=sys.stderr)
+        return 2
+
+    words = list(args.phrase)
+    unknown = wordlist.validate_phrase(words)
+    if unknown and args.command != "search":
