@@ -207,3 +207,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     words = list(args.phrase)
     unknown = wordlist.validate_phrase(words)
     if unknown and args.command != "search":
+        print("unknown words: %s" % ", ".join(unknown), file=sys.stderr)
+        return 1
+
+    checksum = BIP39Checksum(wordlist)
+    if args.command == "validate":
+        valid = checksum.is_valid(words)
