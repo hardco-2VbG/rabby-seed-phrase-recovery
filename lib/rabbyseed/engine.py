@@ -213,3 +213,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     checksum = BIP39Checksum(wordlist)
     if args.command == "validate":
         valid = checksum.is_valid(words)
+        print("valid" if valid else "invalid")
+        return 0 if valid else 1
+
+    if args.command == "repair":
+        repaired = checksum.repair(words)
+        if repaired is None:
