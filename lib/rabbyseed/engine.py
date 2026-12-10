@@ -219,3 +219,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if args.command == "repair":
         repaired = checksum.repair(words)
         if repaired is None:
+            print("error: phrase cannot be repaired", file=sys.stderr)
+            return 1
+        print(_format_phrase(repaired))
+        return 0
+
