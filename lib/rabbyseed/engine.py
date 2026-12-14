@@ -224,3 +224,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print(_format_phrase(repaired))
         return 0
 
+    search = MissingWordSearch(wordlist)
+    matches = search.search(" ".join(words))
+    if not matches:
+        print("no candidates found", file=sys.stderr)
+        return 1
+    for match in matches:
