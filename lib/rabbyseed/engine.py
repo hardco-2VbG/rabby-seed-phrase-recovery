@@ -230,3 +230,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print("no candidates found", file=sys.stderr)
         return 1
     for match in matches:
+        print(_format_phrase(match))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
